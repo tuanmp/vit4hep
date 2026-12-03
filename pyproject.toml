@@ -1,16 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "vit4hep"
-version = "1.0.0"
-requires-python = ">=3.12"
+version = "1.1.0"
+description = "Vision Transformers for HEP calorimeter simulation (conditional flow matching / normalizing flows)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "torchdiffeq>=0.2.3",
+]
+
+[project.optional-dependencies]
+xformers = ["xformers"]
+# everything needed to run this repo's own main.py (experiments/ is not packaged)
+full = ["einops", "h5py", "numpy", "hydra-core", "mlflow", "torch_ema", "pytorch_optimizer", "FrEIA"]
+
+[tool.setuptools]
+packages = ["vit4hep", "vit4hep.nn", "vit4hep.nn.cfm", "vit4hep.models"]
+package-dir = { "vit4hep" = ".", "vit4hep.nn" = "nn", "vit4hep.nn.cfm" = "nn/cfm", "vit4hep.models" = "models" }
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py310"
 
 [tool.ruff.lint]
-select = ["E","F","I","B","UP"]
-ignore = [
-    "E501", # no complaints from line length
-    "F401", # allow importing unused modules (for __init__.py)
-    "B006", # allow mutable default function arguments
-]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "F401", "B006"]

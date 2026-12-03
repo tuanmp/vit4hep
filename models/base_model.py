@@ -4,7 +4,7 @@ import torch
 import torch.nn as nn
 from torchdiffeq import odeint
 
-from models.trajectories import linear_trajectory
+from .trajectories import linear_trajectory
 
 
 class BaseModel(nn.Module):

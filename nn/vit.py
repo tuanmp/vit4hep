@@ -4,9 +4,29 @@ import math
 
 import torch
 import torch.nn as nn
-from timm.models.vision_transformer import Mlp
 from torch.utils.checkpoint import checkpoint
-from xformers.ops import memory_efficient_attention
+
+try:  # optional: only needed when use_torch_sdpa=False
+    from xformers.ops import memory_efficient_attention
+except ImportError:  # pragma: no cover
+    memory_efficient_attention = None
+
+
+class Mlp(nn.Module):
+    """Same as timm.models.vision_transformer.Mlp for drop=0, norm_layer=None."""
+
+    def __init__(self, in_features, hidden_features=None, out_features=None,
+                 act_layer=nn.GELU, drop=0.0):
+        super().__init__()
+        out_features = out_features or in_features
+        hidden_features = hidden_features or in_features
+        self.fc1 = nn.Linear(in_features, hidden_features)
+        self.act = act_layer()
+        self.fc2 = nn.Linear(hidden_features, out_features)
+        self.drop = nn.Dropout(drop)
+
+    def forward(self, x):
+        return self.drop(self.fc2(self.drop(self.act(self.fc1(x)))))
 
 
 class ViT(nn.Module):
@@ -441,6 +461,8 @@ class Attention(nn.Module):
             q = q.transpose(1, 2)
             k = k.transpose(1, 2)
             v = v.transpose(1, 2)
+            if memory_efficient_attention is None:
+                raise ImportError("use_torch_sdpa=False requires xformers")
             x = memory_efficient_attention(
                 q.contiguous(),
                 k.contiguous(),
