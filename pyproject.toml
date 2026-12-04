@@ -19,7 +19,9 @@ xformers = ["xformers"]
 full = ["einops", "h5py", "numpy", "hydra-core", "mlflow", "torch_ema", "pytorch_optimizer", "FrEIA"]
 
 [tool.setuptools]
-packages = ["vit4hep", "vit4hep.nn", "vit4hep.nn.cfm", "vit4hep.models"]
+packages = ["vit4hep", "vit4hep.nn", "vit4hep.nn.cfm", "vit4hep.models",
+            "vit4hep.experiments", "vit4hep.experiments.lemurs",
+            "vit4hep.experiments.calo_utils"]
 package-dir = { "vit4hep" = ".", "vit4hep.nn" = "nn", "vit4hep.nn.cfm" = "nn/cfm", "vit4hep.models" = "models" }
 
 [tool.ruff]

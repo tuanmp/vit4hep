@@ -3,7 +3,7 @@ import os
 import numpy as np
 import torch
 
-from experiments.calo_utils.transform_utils import logit
+from ..calo_utils.transform_utils import logit
 
 
 class LEMURSGlobalStandardizeFromFile:
